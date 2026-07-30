@@ -41,16 +41,21 @@ export default {
             return json({ ok: true, delivery, event, skipped: decision.reason });
         }
 
-        const hookRes = await fetch(env.PAGES_DEPLOY_HOOK_URL, { method: "POST" });
-        if (!hookRes.ok) {
-            const detail = await hookRes.text().catch(() => "");
+        const hookRes = await fetch(env.PAGES_DEPLOY_HOOK_URL, {
+            method: "POST",
+            cache: "no-store",
+        });
+        const detail = await hookRes.text().catch(() => "");
+
+        const success = hookRes.status >= 200 && hookRes.status < 400;
+        if (!success) {
             return json(
                 { ok: false, delivery, event, deployStatus: hookRes.status, detail },
                 502,
             );
         }
 
-        return json({ ok: true, delivery, event, triggered: decision.reason });
+        return json({ ok: true, delivery, event, triggered: decision.reason, deployStatus: hookRes.status });
     },
 };
 
