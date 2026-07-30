@@ -7,6 +7,6 @@
     "enabled": true
   },
   "vars": {
-    "TRIGGER_BRANCH": "refs/heads/master"
+    "TRIGGER_BRANCH": "refs/heads/main"
   }
 }
