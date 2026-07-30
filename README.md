@@ -13,7 +13,7 @@ A Cloudflare Worker that receives GitHub webhook events, verifies their signatur
 | Event     | Condition                                                                 | Result   |
 | --------- | ------------------------------------------------------------------------- | -------- |
 | `ping`    | any                                                                       | pong     |
-| `push`    | `ref === TRIGGER_BRANCH` (default `refs/heads/master`)                    | rebuild  |
+| `push`    | `ref === TRIGGER_BRANCH` (default `refs/heads/main`)                      | rebuild  |
 | `push`    | any other ref                                                             | skipped  |
 | `release` | `action === "published"` and not a draft/prerelease                       | rebuild  |
 | `release` | draft, prerelease, or any other action                                    | skipped  |
@@ -23,7 +23,7 @@ A Cloudflare Worker that receives GitHub webhook events, verifies their signatur
 
 ### `wrangler.jsonc` vars
 
-- `TRIGGER_BRANCH` — the ref that push events must match to trigger a rebuild. Default: `refs/heads/master`.
+- `TRIGGER_BRANCH` — the ref that push events must match to trigger a rebuild. Default: `refs/heads/main`.
 
 ### Secrets
 
