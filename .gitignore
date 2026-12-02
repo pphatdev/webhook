@@ -1,3 +1,6 @@
 .dev.vars
 .wrangler
 .claude
+node_modules
+*.pem
+*.key

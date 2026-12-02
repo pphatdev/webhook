@@ -3,10 +3,32 @@
   "name": "webhook",
   "main": "src/index.ts",
   "compatibility_date": "2026-07-24",
+  "compatibility_flags": ["nodejs_compat"],
   "observability": {
     "enabled": true
   },
   "vars": {
-    "TRIGGER_BRANCH": "refs/heads/main"
+    "TRIGGER_BRANCH": "refs/heads/main",
+
+    // PPhat Reviewer GitHub App
+    "GITHUB_APP_ID": "6018410",
+    "BOT_MENTION": "@pphat-reviewer",
+    "CLAUDE_MODEL": "claude-opus-5-5",
+    "CLAUDE_EFFORT": "high",
+    "MAX_DIFF_CHARS": "400000"
+  },
+
+  // GitHub expects a webhook reply within 10s and a review takes longer,
+  // so /github-app enqueues a job and the queue consumer does the review.
+  "queues": {
+    "producers": [{ "binding": "REVIEW_QUEUE", "queue": "pphat-reviews" }],
+    "consumers": [
+      {
+        "queue": "pphat-reviews",
+        "max_batch_size": 1,
+        "max_retries": 2,
+        "dead_letter_queue": "pphat-reviews-dlq"
+      }
+    ]
   }
 }

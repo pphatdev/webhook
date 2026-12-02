@@ -3,3 +3,9 @@ PAGES_DEPLOY_HOOK_URL=""
 
 CLOUDFLARE_ACCOUNT_ID=""
 CLOUDFLARE_TOKEN=""
+
+# PPhat Reviewer GitHub App
+GITHUB_APP_WEBHOOK_SECRET=""
+# PKCS#8 key on one line, newlines written as \n
+GITHUB_PRIVATE_KEY=""
+ANTHROPIC_API_KEY=""
